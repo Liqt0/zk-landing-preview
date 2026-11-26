@@ -413,15 +413,6 @@ a.lp-btn:active {
     color: #cde;
 }
 
-/* Player counts, last patch and the gameplay video link. Placeholders for now. */
-.lp-live {
-    max-width: 1160px;
-    margin: 28px auto 0;
-    padding: 0 24px;
-    text-align: center;
-    font-size: 95%;
-    color: #9ab;
-}
 
 .lp-features {
     max-width: 1360px;
@@ -436,6 +427,11 @@ a.lp-btn:active {
     align-items: center;
     padding: 54px 0;
     border-top: 1px solid rgba(56, 191, 236, 0.25);
+}
+
+/* No rule above the first feature: the hero already closes the section. */
+.lp-feature:first-of-type {
+    border-top: 0;
 }
 
 .lp-feature:nth-of-type(even) {
