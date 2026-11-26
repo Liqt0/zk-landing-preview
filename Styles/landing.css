@@ -218,11 +218,11 @@ html {
     margin: 10px 0 0;
     font-family: 'Xolonium', os, sans-serif;
     font-weight: bold;
-    font-size: 190%;
-    letter-spacing: 0.08em;
+    font-size: 300%;
+    letter-spacing: 0.1em;
     text-transform: uppercase;
     color: #fff;
-    text-shadow: 0 2px 6px #000;
+    text-shadow: 0 2px 6px #000, 0 0 26px rgba(56, 191, 236, 0.55);
 }
 
 .lp-lead {
@@ -285,12 +285,6 @@ a.lp-btn:active {
     text-shadow: 0 1px 3px #000;
 }
 
-.lp-home img {
-    display: block;
-    width: 150px;
-    height: auto;
-}
-
 .lp-hero-small {
     min-height: 0;
     padding: 130px 24px 50px;
@@ -317,7 +311,7 @@ a.lp-btn:active {
 
 .lp-dl-title img {
     width: auto;
-    height: clamp(60px, 11vh, 110px);
+    height: clamp(120px, 19vh, 260px);
 }
 
 .lp-hero-small .lp-lead {
@@ -415,27 +409,21 @@ a.lp-btn:active {
 
 
 .lp-features {
-    max-width: 1360px;
+    max-width: 1560px;
     margin: 0 auto;
     padding: 0 24px 30px;
 }
 
 .lp-feature {
     display: grid;
-    grid-template-columns: 1.5fr 1fr;
+    grid-template-columns: 1.6fr 1fr;
     gap: 48px;
     align-items: center;
     padding: 54px 0;
-    border-top: 1px solid rgba(56, 191, 236, 0.25);
-}
-
-/* No rule above the first feature: the hero already closes the section. */
-.lp-feature:first-of-type {
-    border-top: 0;
 }
 
 .lp-feature:nth-of-type(even) {
-    grid-template-columns: 1fr 1.5fr;
+    grid-template-columns: 1fr 1.6fr;
 }
 
 .lp-feature:nth-of-type(even) img {
@@ -446,10 +434,8 @@ a.lp-btn:active {
     display: block;
     width: 100%;
     height: auto;
-    aspect-ratio: 800 / 350;
+    aspect-ratio: 16 / 9;
     object-fit: cover;
-    border: 1px solid #2a8eaf;
-    border-radius: 6px;
     box-shadow: 0 0 3px 3px #000;
 }
 
@@ -462,7 +448,7 @@ a.lp-btn:active {
 
 .lp-feature p {
     margin: 0 0 14px;
-    font-size: 110%;
+    font-size: 125%;
     line-height: 1.5;
     color: #cee;
 }
@@ -473,7 +459,8 @@ a.lp-btn:active {
 }
 
 .lp-feature li {
-    margin-bottom: 7px;
+    margin-bottom: 8px;
+    font-size: 115%;
     line-height: 1.45;
 }
 
@@ -488,11 +475,11 @@ a.lp-btn:active {
 
 .lp-final h2 {
     margin-bottom: 26px;
-    font-size: 230%;
+    font-size: 340%;
     letter-spacing: 0.08em;
     text-transform: uppercase;
-    color: #fff;
-    text-shadow: 0 2px 6px #000;
+    color: #38bfec;
+    text-shadow: 0 2px 6px #000, 0 0 24px rgba(56, 191, 236, 0.6);
 }
 
 .lp-footer {
@@ -556,7 +543,7 @@ a.lp-btn:active {
     }
 
     .lp-kicker {
-        font-size: 140%;
+        font-size: 200%;
     }
 
     .lp-lead {
@@ -597,6 +584,10 @@ a.lp-btn:active {
         padding: 70px 16px;
     }
 
+    .lp-final h2 {
+        font-size: 220%;
+    }
+
     .lp-footer-cols {
         grid-template-columns: 1fr;
         text-align: center;
@@ -629,7 +620,7 @@ a.lp-btn:active {
 }
 
 .lp-dl-mid {
-    --loop: 36s;
+    --loop: 90s;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -637,17 +628,13 @@ a.lp-btn:active {
     width: 100%;
 }
 
-/* Feature strip, pure CSS. One long track slides left one picture at a time and loops forever.
-   The track is 11 slots: a copy of the last picture, the 9 pictures, then a copy of the first. It starts with picture 1 in
-   the middle, picture 9 on its left and picture 2 on its right, so it begins symmetrical. After the 9th move the copy of
-   picture 1 is in the middle, which looks identical to the start, so the loop jumps back without anyone noticing.
-   One step is 1/9 of the loop (5s): about 4.1s of rest, then a 0.9s move with an ease (fast, slow into the middle, fast out).
-   The keyframes are written for 9 pictures. For a different count the percentages must change: a step is 100 / n percent,
-   and a slot is 100 / (n + 2) percent of the track. */
+/* Feature strip, pure CSS. The pictures drift slowly to the left and pause while the pointer is over them.
+   The track holds two identical sets of the 9 pictures, so scrolling by exactly half of it lands on a picture that looks
+   identical to the start and the loop continues without a jump. One full loop is --loop (set on .lp-dl-mid). */
 .lp-strip {
     /* As tall as the screen allows while the Steam and Discord buttons stay in view: the screen height minus the logo,
-       caption, buttons and padding (about 330px plus 18vh). */
-    --height: clamp(150px, calc(82vh - 330px), 720px);
+       caption, buttons and padding (about 450px including the big logo). */
+    --height: clamp(150px, calc(82vh - 450px), 720px);
     --w: calc(var(--height) * 16 / 9);
     width: 100%;
     overflow: hidden;
@@ -656,24 +643,37 @@ a.lp-btn:active {
 .lp-track {
     display: flex;
     width: max-content;
-    margin-left: calc(50% - (var(--w) + 14px) * 1.5);
-    animation: lp-move var(--loop) infinite;
+    margin-left: calc(50% - var(--w) / 2 - 14px);
+    /* Starts half a loop in, i.e. exactly one full set of pictures, so there is already a picture to the left of the
+       middle one on load instead of an empty gap. */
+    animation: lp-move var(--loop) linear infinite;
+    animation-delay: calc(var(--loop) / -2);
 }
 
-/* The pictures never fade or dim, they only scroll. Only the caption text fades. */
+/* The pictures never fade or dim, they only drift. Only the caption text fades. */
 .lp-track figure {
     flex: none;
     width: var(--w);
-    margin: 0 7px;
+    margin: 0 14px;
 }
 
 .lp-track img {
     display: block;
     width: 100%;
     height: auto;
-    border: 1px solid #2a8eaf;
-    border-radius: 6px;
-    box-shadow: 0 0 3px 3px #000;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.6);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+/* Hovering a picture stops the drift and makes that picture a little bigger. */
+.lp-dl-mid:hover .lp-track,
+.lp-dl-mid:hover .lp-caps span {
+    animation-play-state: paused;
+}
+
+.lp-track figure:hover img {
+    transform: scale(1.06);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.75);
 }
 
 /* The captions are shown in .lp-caps below the strip, so these are only kept for screen readers. */
@@ -707,30 +707,23 @@ a.lp-btn:active {
     animation-delay: calc(var(--k) * var(--loop) / 9);
 }
 
+/* Half the track is one full set of pictures, so scrolling exactly half loops with no jump. */
 @keyframes lp-move {
-    0%, 9.11% { transform: translateX(0%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    11.11%, 20.22% { transform: translateX(-9.0909%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    22.22%, 31.33% { transform: translateX(-18.1818%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    33.33%, 42.44% { transform: translateX(-27.2727%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    44.44%, 53.56% { transform: translateX(-36.3636%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    55.56%, 64.67% { transform: translateX(-45.4545%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    66.67%, 75.78% { transform: translateX(-54.5455%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    77.78%, 86.89% { transform: translateX(-63.6364%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    88.89%, 98% { transform: translateX(-72.7273%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
-    100% { transform: translateX(-81.8182%); }
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
 }
 
-/* A caption fades in once its picture has arrived and fades out before the picture leaves. */
+/* A caption fades in as its picture reaches the middle and fades out before the next one gets there. */
 @keyframes lp-cap {
     0% { opacity: 0; }
     0.32%, 8.78% { opacity: 1; }
     9.1%, 100% { opacity: 0; }
 }
 
-/* Reduced motion: it still plays, but twice as slowly, so each move is a gentle glide (1.8s instead of 0.9s). */
+/* Reduced motion: the same drift, at half speed. */
 @media (prefers-reduced-motion: reduce) {
     .lp-dl-mid {
-        --loop: 72s;
+        --loop: 180s;
     }
 }
 
