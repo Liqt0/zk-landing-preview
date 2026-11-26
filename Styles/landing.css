@@ -413,48 +413,11 @@ a.lp-btn:active {
     color: #cde;
 }
 
-/* Selling points, straight after the hero. Short enough to read at a glance. */
-.lp-points {
-    padding: 34px 24px 30px;
-    background: #000;
-    border-top: 1px solid rgba(56, 191, 236, 0.35);
-    border-bottom: 1px solid rgba(56, 191, 236, 0.35);
-}
-
-.lp-points ul {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 12px 36px;
-    max-width: 1160px;
-    margin: 0 auto;
-    padding: 0;
-    list-style: none;
-    font-size: 105%;
-}
-
-.lp-points li {
-    position: relative;
-    padding-left: 20px;
-    line-height: 1.45;
-    color: #cee;
-}
-
-.lp-points li::before {
-    content: "\2713";
-    position: absolute;
-    left: 0;
-    color: #38bfec;
-}
-
-.lp-points strong {
-    font-weight: normal;
-    color: #fff;
-}
-
 /* Player counts, last patch and the gameplay video link. Placeholders for now. */
 .lp-live {
     max-width: 1160px;
-    margin: 24px auto 0;
+    margin: 28px auto 0;
+    padding: 0 24px;
     text-align: center;
     font-size: 95%;
     color: #9ab;
@@ -610,9 +573,6 @@ a.lp-btn:active {
         min-width: 0;
     }
 
-    .lp-points ul {
-        grid-template-columns: 1fr;
-    }
 
     .lp-hero-small {
         padding: 40px 16px;
@@ -673,7 +633,7 @@ a.lp-btn:active {
 }
 
 .lp-dl-mid {
-    --loop: 45s;
+    --loop: 36s;
     display: flex;
     flex: 1;
     flex-direction: column;
@@ -774,7 +734,7 @@ a.lp-btn:active {
 /* Reduced motion: it still plays, but twice as slowly, so each move is a gentle glide (1.8s instead of 0.9s). */
 @media (prefers-reduced-motion: reduce) {
     .lp-dl-mid {
-        --loop: 90s;
+        --loop: 72s;
     }
 }
 
