@@ -413,47 +413,51 @@ a.lp-btn:active {
     color: #cde;
 }
 
-.lp-band {
-    padding: 34px 24px;
+/* Selling points, straight after the hero. Short enough to read at a glance. */
+.lp-points {
+    padding: 34px 24px 30px;
     background: #000;
     border-top: 1px solid rgba(56, 191, 236, 0.35);
     border-bottom: 1px solid rgba(56, 191, 236, 0.35);
 }
 
-.lp-glance {
-    columns: 3;
-    column-gap: 40px;
-    max-width: 1060px;
+.lp-points ul {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px 36px;
+    max-width: 1160px;
     margin: 0 auto;
     padding: 0;
     list-style: none;
-    font-size: 110%;
+    font-size: 105%;
 }
 
-.lp-glance li {
-    margin-bottom: 10px;
-    break-inside: avoid;
+.lp-points li {
+    position: relative;
+    padding-left: 20px;
+    line-height: 1.45;
+    color: #cee;
 }
 
-.lp-glance li::before {
-    content: "\2713\00a0\00a0";
+.lp-points li::before {
+    content: "\2713";
+    position: absolute;
+    left: 0;
     color: #38bfec;
 }
 
-.lp-trailer {
-    padding: 70px 24px;
-    background: #000 url("../img/border-1.png") repeat-x 50% 0;
+.lp-points strong {
+    font-weight: normal;
+    color: #fff;
 }
 
-.lp-trailer iframe {
-    display: block;
-    width: 100%;
-    max-width: 1200px;
-    aspect-ratio: 16 / 9;
-    margin: 0 auto;
-    border: 1px solid #2a8eaf;
-    border-radius: 6px;
-    box-shadow: 0 0 3px 3px #000, 0 0 24px rgba(56, 191, 236, 0.25);
+/* Player counts, last patch and the gameplay video link. Placeholders for now. */
+.lp-live {
+    max-width: 1160px;
+    margin: 24px auto 0;
+    text-align: center;
+    font-size: 95%;
+    color: #9ab;
 }
 
 .lp-features {
@@ -606,8 +610,8 @@ a.lp-btn:active {
         min-width: 0;
     }
 
-    .lp-glance {
-        columns: 1;
+    .lp-points ul {
+        grid-template-columns: 1fr;
     }
 
     .lp-hero-small {
@@ -620,10 +624,6 @@ a.lp-btn:active {
 
     .lp-dl {
         grid-template-columns: 1fr;
-    }
-
-    .lp-trailer {
-        padding: 40px 16px;
     }
 
     .lp-feature,
@@ -704,22 +704,11 @@ a.lp-btn:active {
     animation: lp-move var(--loop) infinite;
 }
 
+/* The pictures never fade or dim, they only scroll. Only the caption text fades. */
 .lp-track figure {
     flex: none;
     width: var(--w);
     margin: 0 7px;
-    opacity: 0.45;
-    animation: lp-lit var(--loop) linear infinite;
-    animation-delay: calc(var(--k) * var(--loop) / 9 - var(--loop) * 0.02);
-}
-
-.lp-track figure:first-child {
-    animation: none;
-}
-
-.lp-track figure:last-child {
-    animation-name: lp-lit-last;
-    animation-delay: 0s;
 }
 
 .lp-track img {
@@ -773,18 +762,6 @@ a.lp-btn:active {
     77.78%, 86.89% { transform: translateX(-63.6364%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
     88.89%, 98% { transform: translateX(-72.7273%); animation-timing-function: cubic-bezier(0.65, 0, 0.35, 1); }
     100% { transform: translateX(-81.8182%); }
-}
-
-/* The picture in the middle is bright, the others are dimmed. */
-@keyframes lp-lit {
-    0% { opacity: 0.45; }
-    2%, 9.11% { opacity: 1; }
-    11.11%, 100% { opacity: 0.45; }
-}
-
-@keyframes lp-lit-last {
-    0%, 97% { opacity: 0.45; }
-    100% { opacity: 1; }
 }
 
 /* A caption fades in once its picture has arrived and fades out before the picture leaves. */
